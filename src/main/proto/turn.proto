@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "edu.eci.arsw.turn_system";
+option java_outer_classname = "turn.proto";
+
+service TurnService {
+    rpc RequestTurn (TurnRequest) returns (TurnResponse);
+    rpc RequestActualTurn (ActualTurnRequest) returns (ActualTurn);
+    rpc NextTurn (NextRequest) returns (NextResponse);
+}
+
+enum TicketState {
+    CREATED = 0;
+    CALLED = 1;
+    ENDED = 2;
+}
+
+message TurnRequest {
+    string userName = 1;
+}
+
+message TurnResponse {
+    string response = 1;
+    string ticketId = 2;
+}
+
+message ActualTurnRequest {
+    string request = 1;
+}
+
+message ActualTurn {
+    Turn turn = 1;
+}
+
+message Turn {
+    string id = 1;
+    string userName = 2;
+    TicketState state = 3;
+}
+
+message NextRequest {
+    string request = 1;
+}
+
+message NextResponse {
+   Turn turn = 1;
+}
